@@ -1,0 +1,622 @@
+Warning: No PCF file specified; IO pins will be placed automatically
+
+Info: Packing constants..
+Info: Packing IOs..
+Info: Packing LUT-FFs..
+Info:      533 LCs used as LUT4 only
+Info:      148 LCs used as LUT4 and DFF
+Info: Packing non-LUT FFs..
+Info:      111 LCs used as DFF only
+Info: Packing carries..
+Info:        2 LCs used as CARRY only
+Info: Packing indirect carry+LUT pairs...
+Info:        1 LUTs merged into carry LCs
+Info: Packing RAMs..
+Info: Placing PLLs..
+Info: Packing special functions..
+Info: Packing PLLs..
+Info: Promoting globals..
+Info: promoting clk$SB_IO_IN (fanout 259)
+Info: promoting rst_n_SB_LUT4_I3_O [reset] (fanout 259)
+Info: promoting u_master.state_SB_LUT4_I0_O [cen] (fanout 74)
+Info: promoting cmd_valid_SB_LUT4_I1_O_SB_LUT4_I3_O [cen] (fanout 56)
+Info: promoting u_master.rx_restart_SB_DFFR_Q_D_SB_LUT4_I3_O [cen] (fanout 17)
+Info: Constraining chains...
+Info:       27 LCs used to legalise carry chains.
+Info: Checksum: 0x312476b6
+
+Info: Annotating ports with timing budgets for target frequency 12.00 MHz
+Info: Checksum: 0xdfdf98ca
+
+Info: Device utilisation:
+Info: 	         ICESTORM_LC:   822/ 7680    10%
+Info: 	        ICESTORM_RAM:     0/   32     0%
+Info: 	               SB_IO:   158/  256    61%
+Info: 	               SB_GB:     5/    8    62%
+Info: 	        ICESTORM_PLL:     0/    2     0%
+Info: 	         SB_WARMBOOT:     0/    1     0%
+
+Info: Placed 0 cells based on constraints.
+Info: Creating initial analytic placement for 642 cells, random placement wirelen = 25729.
+Info:     at initial placer iter 0, wirelen = 4304
+Info:     at initial placer iter 1, wirelen = 4193
+Info:     at initial placer iter 2, wirelen = 4141
+Info:     at initial placer iter 3, wirelen = 4055
+Info: Running main analytical placer, max placement attempts per cell = 121278.
+Info:     at iteration #1, type ALL: wirelen solved = 4046, spread = 6246, legal = 6579; time = 0.02s
+Info:     at iteration #2, type ALL: wirelen solved = 4172, spread = 5844, legal = 6230; time = 0.02s
+Info:     at iteration #3, type ALL: wirelen solved = 4354, spread = 5914, legal = 6239; time = 0.02s
+Info:     at iteration #4, type ALL: wirelen solved = 4416, spread = 5629, legal = 6231; time = 0.02s
+Info:     at iteration #5, type ALL: wirelen solved = 4524, spread = 5781, legal = 6187; time = 0.02s
+Info:     at iteration #6, type ALL: wirelen solved = 4552, spread = 5969, legal = 6240; time = 0.02s
+Info:     at iteration #7, type ALL: wirelen solved = 4772, spread = 6250, legal = 6505; time = 0.02s
+Info:     at iteration #8, type ALL: wirelen solved = 4881, spread = 6114, legal = 6406; time = 0.02s
+Info:     at iteration #9, type ALL: wirelen solved = 4964, spread = 6228, legal = 6505; time = 0.02s
+Info:     at iteration #10, type ALL: wirelen solved = 5000, spread = 6445, legal = 6648; time = 0.02s
+Info: HeAP Placer Time: 0.29s
+Info:   of which solving equations: 0.18s
+Info:   of which spreading cells: 0.02s
+Info:   of which strict legalisation: 0.02s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 396, wirelen = 6187
+Info:   at iteration #5: temp = 0.000000, timing cost = 307, wirelen = 5180
+Info:   at iteration #10: temp = 0.000000, timing cost = 286, wirelen = 4995
+Info:   at iteration #15: temp = 0.000000, timing cost = 292, wirelen = 4894
+Info:   at iteration #20: temp = 0.000000, timing cost = 290, wirelen = 4837
+Info:   at iteration #24: temp = 0.000000, timing cost = 290, wirelen = 4816 
+Info: SA placement time 0.63s
+
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 23.89 MHz (PASS at 12.00 MHz)
+
+Info: Max delay <async>                       -> posedge clk$SB_IO_IN_$glb_clk: 8.98 ns
+Info: Max delay posedge clk$SB_IO_IN_$glb_clk -> <async>                      : 3.77 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 5 endpoint(s)
+Info:          + represents [1,5) endpoint(s)
+Info: [ 41479,  43516) |*+
+Info: [ 43516,  45553) | 
+Info: [ 45553,  47590) | 
+Info: [ 47590,  49627) | 
+Info: [ 49627,  51664) | 
+Info: [ 51664,  53701) | 
+Info: [ 53701,  55738) | 
+Info: [ 55738,  57775) | 
+Info: [ 57775,  59812) | 
+Info: [ 59812,  61849) | 
+Info: [ 61849,  63886) | 
+Info: [ 63886,  65923) | 
+Info: [ 65923,  67960) | 
+Info: [ 67960,  69997) | 
+Info: [ 69997,  72034) | 
+Info: [ 72034,  74071) |********************+
+Info: [ 74071,  76108) |***************************+
+Info: [ 76108,  78145) |********************************************************+
+Info: [ 78145,  80182) |***************************************+
+Info: [ 80182,  82219) |************************************************************ 
+Info: Checksum: 0xd174e09d
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 2980 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:       1000 |      196        698 |  196   698 |      2227|       0.11       0.11|
+Info:       2000 |      395       1493 |  199   795 |      1512|       0.19       0.30|
+Info:       3000 |      520       2340 |  125   847 |       732|       0.13       0.43|
+Info:       3820 |      591       3075 |   71   735 |         0|       0.48       0.92|
+Info: Routing complete.
+Info: Router1 time 0.92s
+Info: Checksum: 0x3dc6dd32
+
+Info: Critical path report for clock 'clk$SB_IO_IN_$glb_clk' (posedge -> posedge):
+Info: curr total
+Info:  0.5  0.5  Source u_master.id_r_SB_DFFER_Q_1_DFFLC.O
+Info:  1.0  1.5    Net u_master.id_r[4] budget 0.000000 ns (10,7) -> (10,9)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_1_I0_SB_LUT4_O_LC.I3
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_pid.v:8.23-8.26
+Info:                  rtl/lin_master.v:55.13-55.43
+Info:  0.3  1.8  Source u_master.enh_r_SB_LUT4_I1_1_I0_SB_LUT4_O_LC.O
+Info:  0.6  2.4    Net u_master.enh_r_SB_LUT4_I1_1_I0[0] budget 0.000000 ns (10,9) -> (10,8)
+Info:                Sink u_master.enh_r_SB_LUT4_I3_1_LC.I2
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  0.4  2.8  Source u_master.enh_r_SB_LUT4_I3_1_LC.O
+Info:  0.6  3.4    Net u_master.enh_r_SB_LUT4_I2_O[6] budget 0.000000 ns (10,8) -> (11,8)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_I2_SB_LUT4_O_I2_SB_LUT4_O_1_LC.I2
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:31.22-31.23
+Info:  0.2  3.6  Source u_master.enh_r_SB_LUT4_I1_I2_SB_LUT4_O_I2_SB_LUT4_O_1_LC.COUT
+Info:  0.0  3.6    Net u_master.enh_r_SB_LUT4_I1_I2_SB_LUT4_O_I0[7] budget 0.000000 ns (11,8) -> (11,8)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_I2_SB_LUT4_O_I2_SB_LUT4_O_LC.CIN
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  3.7  Source u_master.enh_r_SB_LUT4_I1_I2_SB_LUT4_O_I2_SB_LUT4_O_LC.COUT
+Info:  0.5  4.2    Net $nextpnr_ICESTORM_LC_6$I3 budget 0.560000 ns (11,8) -> (11,9)
+Info:                Sink $nextpnr_ICESTORM_LC_6.I3
+Info:  0.3  4.5  Source $nextpnr_ICESTORM_LC_6.O
+Info:  0.6  5.1    Net u_master.enh_r_SB_LUT4_I1_I2_SB_LUT4_O_I0[8] budget 0.000000 ns (11,9) -> (12,8)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_4_I1_SB_LUT4_O_LC.I0
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  0.4  5.5  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_4_I1_SB_LUT4_O_LC.O
+Info:  0.6  6.1    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_4_I1[0] budget 0.000000 ns (12,8) -> (13,9)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_4_LC.I1
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  0.4  6.5  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_4_LC.O
+Info:  0.6  7.1    Net u_master.enh_r_SB_LUT4_I1_O[1] budget 0.000000 ns (13,9) -> (14,10)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_I2_7_LC.I2
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:31.22-31.23
+Info:  0.2  7.3  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_I2_7_LC.COUT
+Info:  0.3  7.6    Net u_master.enh_r_SB_LUT4_I1_O_SB_CARRY_I1_CO[2] budget 0.260000 ns (14,10) -> (14,10)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_I2_6_LC.I3
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3  7.9  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_I2_6_LC.O
+Info:  0.6  8.5    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_I2_O[2] budget 0.000000 ns (14,10) -> (15,11)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_O_I1_SB_LUT4_O_3_LC.I2
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:33.26-33.27
+Info:  0.2  8.7  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_O_I1_SB_LUT4_O_3_LC.COUT
+Info:  0.3  9.0    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I2_O_SB_LUT4_O_I1[3] budget 0.260000 ns (15,11) -> (15,11)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_O_I1_SB_LUT4_O_2_LC.I3
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:24.27-24.50
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3  9.3  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_O_I1_SB_LUT4_O_2_LC.O
+Info:  0.6  9.9    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_O_I1[3] budget 0.000000 ns (15,11) -> (14,11)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_2_I1_SB_LUT4_I0_O_SB_LUT4_O_LC.I1
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:24.27-24.50
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:33.26-33.27
+Info:  0.4 10.3  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_2_I1_SB_LUT4_I0_O_SB_LUT4_O_LC.O
+Info:  0.6 10.9    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_2_I1_SB_LUT4_I0_O[0] budget 0.000000 ns (14,11) -> (13,10)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_2_I1_SB_LUT4_I0_O_SB_LUT4_I2_LC.I2
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  0.4 11.3  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_2_I1_SB_LUT4_I0_O_SB_LUT4_I2_LC.O
+Info:  1.3 12.5    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I2_O[3] budget 0.000000 ns (13,10) -> (11,13)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I2_O_SB_LUT4_I2_5_LC.I2
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:31.22-31.23
+Info:  0.2 12.8  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I2_O_SB_LUT4_I2_5_LC.COUT
+Info:  0.0 12.8    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I2_O_SB_CARRY_I1_CO[4] budget 0.000000 ns (11,13) -> (11,13)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I2_O_SB_LUT4_I2_4_LC.CIN
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 12.9  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I2_O_SB_LUT4_I2_4_LC.COUT
+Info:  0.0 12.9    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I2_O_SB_CARRY_I1_CO[5] budget 0.000000 ns (11,13) -> (11,13)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I2_O_SB_LUT4_I2_3_LC.CIN
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 13.0  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I2_O_SB_LUT4_I2_3_LC.COUT
+Info:  0.0 13.0    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I2_O_SB_CARRY_I1_CO[6] budget 0.000000 ns (11,13) -> (11,13)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I2_O_SB_LUT4_I2_2_LC.CIN
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 13.1  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I2_O_SB_LUT4_I2_2_LC.COUT
+Info:  0.0 13.1    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I2_O_SB_CARRY_I1_CO[7] budget 0.000000 ns (11,13) -> (11,13)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I2_O_SB_LUT4_I2_1_LC.CIN
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 13.3  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I2_O_SB_LUT4_I2_1_LC.COUT
+Info:  0.5 13.7    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I2_O_SB_CARRY_I1_CO[8] budget 0.560000 ns (11,13) -> (11,14)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I2_O_SB_LUT4_I2_LC.I3
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 14.0  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I2_O_SB_LUT4_I2_LC.O
+Info:  0.6 14.6    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3[0] budget 0.000000 ns (11,14) -> (12,13)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_4_I1_SB_LUT4_I0_O_SB_LUT4_I0_I2_SB_LUT4_O_LC.I0
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:33.26-33.27
+Info:  0.4 15.1  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_4_I1_SB_LUT4_I0_O_SB_LUT4_I0_I2_SB_LUT4_O_LC.O
+Info:  0.6 15.7    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_4_I1_SB_LUT4_I0_O_SB_LUT4_I0_I2[2] budget 0.000000 ns (12,13) -> (12,12)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_4_I1_SB_LUT4_I0_O_SB_LUT4_I0_LC.I2
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  0.4 16.0  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_4_I1_SB_LUT4_I0_O_SB_LUT4_I0_LC.O
+Info:  0.6 16.6    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_4_I0[1] budget 0.000000 ns (12,12) -> (13,12)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_O_SB_LUT4_I2_7_LC.I2
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:31.22-31.23
+Info:  0.2 16.9  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_O_SB_LUT4_I2_7_LC.COUT
+Info:  0.0 16.9    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_O_SB_CARRY_I1_CO[2] budget 0.000000 ns (13,12) -> (13,12)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_O_SB_LUT4_I2_6_LC.CIN
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 17.0  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_O_SB_LUT4_I2_6_LC.COUT
+Info:  0.0 17.0    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_O_SB_CARRY_I1_CO[3] budget 0.000000 ns (13,12) -> (13,12)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_O_SB_LUT4_I2_5_LC.CIN
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 17.1  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_O_SB_LUT4_I2_5_LC.COUT
+Info:  0.0 17.1    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_O_SB_CARRY_I1_CO[4] budget 0.000000 ns (13,12) -> (13,12)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_O_SB_LUT4_I2_4_LC.CIN
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 17.2  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_O_SB_LUT4_I2_4_LC.COUT
+Info:  0.0 17.2    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_O_SB_CARRY_I1_CO[5] budget 0.000000 ns (13,12) -> (13,12)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_O_SB_LUT4_I2_3_LC.CIN
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 17.4  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_O_SB_LUT4_I2_3_LC.COUT
+Info:  0.0 17.4    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_O_SB_CARRY_I1_CO[6] budget 0.000000 ns (13,12) -> (13,12)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_O_SB_LUT4_I2_2_LC.CIN
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 17.5  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_O_SB_LUT4_I2_2_LC.COUT
+Info:  0.0 17.5    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_O_SB_CARRY_I1_CO[7] budget 0.000000 ns (13,12) -> (13,12)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_O_SB_LUT4_I2_1_LC.CIN
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 17.6  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_O_SB_LUT4_I2_1_LC.COUT
+Info:  0.5 18.1    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_O_SB_CARRY_I1_CO[8] budget 0.560000 ns (13,12) -> (13,13)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_O_SB_LUT4_I2_LC.I3
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 18.4  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_O_SB_LUT4_I2_LC.O
+Info:  0.6 19.0    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I3_6_I0[8] budget 0.000000 ns (13,13) -> (13,13)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I3_5_I1_SB_LUT4_O_LC.I3
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:33.26-33.27
+Info:  0.3 19.3  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I3_5_I1_SB_LUT4_O_LC.O
+Info:  0.6 19.9    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I3_5_I1[0] budget 0.000000 ns (13,13) -> (12,14)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I3_5_LC.I1
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  0.4 20.3  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I3_5_LC.O
+Info:  1.3 21.6    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I3_O[0] budget 0.000000 ns (12,14) -> (12,10)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I3_O_SB_LUT4_I2_8_LC.I2
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:31.22-31.23
+Info:  0.4 22.0  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I3_O_SB_LUT4_I2_8_LC.O
+Info:  0.9 22.9    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_O_I0[0] budget 0.000000 ns (12,10) -> (11,10)
+Info:                Sink $nextpnr_ICESTORM_LC_18.I1
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:24.27-24.50
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 23.1  Source $nextpnr_ICESTORM_LC_18.COUT
+Info:  0.0 23.1    Net $nextpnr_ICESTORM_LC_18$O budget 0.000000 ns (11,10) -> (11,10)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_O_I1_SB_LUT4_O_4_LC.CIN
+Info:  0.1 23.3  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_O_I1_SB_LUT4_O_4_LC.COUT
+Info:  0.3 23.5    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_O_I1_SB_LUT4_O_I3[2] budget 0.260000 ns (11,10) -> (11,10)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_O_I1_SB_LUT4_O_3_LC.I3
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:24.27-24.50
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 23.8  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_O_I1_SB_LUT4_O_3_LC.O
+Info:  0.6 24.4    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_O_I1[2] budget 0.000000 ns (11,10) -> (11,11)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_3_O_SB_LUT4_O_LC.I1
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:24.27-24.50
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:33.26-33.27
+Info:  0.4 24.8  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_3_O_SB_LUT4_O_LC.O
+Info:  0.6 25.4    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_3_O[1] budget 0.000000 ns (11,11) -> (10,12)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_3_O_SB_LUT4_I2_LC.I3
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  0.3 25.7  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_3_O_SB_LUT4_I2_LC.O
+Info:  1.3 27.0    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I2_O[2] budget 0.000000 ns (10,12) -> (10,15)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I2_O_SB_LUT4_I2_6_LC.I2
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:31.22-31.23
+Info:  0.2 27.2  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I2_O_SB_LUT4_I2_6_LC.COUT
+Info:  0.3 27.5    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I2_O_SB_CARRY_I1_CO[3] budget 0.260000 ns (10,15) -> (10,15)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I2_O_SB_LUT4_I2_5_LC.I3
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 27.8  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I2_O_SB_LUT4_I2_5_LC.O
+Info:  0.6 28.4    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_O_I0[3] budget 0.000000 ns (10,15) -> (9,15)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_2_O_SB_LUT4_I0_I2_SB_LUT4_O_LC.I2
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:33.26-33.27
+Info:  0.2 28.6  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_2_O_SB_LUT4_I0_I2_SB_LUT4_O_LC.COUT
+Info:  0.0 28.6    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_O_I1[4] budget 0.000000 ns (9,15) -> (9,15)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I0_I3_SB_LUT4_O_LC.CIN
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:24.27-24.50
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 28.8  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I0_I3_SB_LUT4_O_LC.COUT
+Info:  0.0 28.8    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_O_I1[5] budget 0.000000 ns (9,15) -> (9,15)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I0_I2_SB_LUT4_O_LC.CIN
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:24.27-24.50
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 28.9  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I0_I2_SB_LUT4_O_LC.COUT
+Info:  0.3 29.1    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_O_I1[6] budget 0.260000 ns (9,15) -> (9,15)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_O_2_I2_SB_LUT4_O_I1_SB_LUT4_O_1_LC.I3
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:24.27-24.50
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 29.5  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_O_2_I2_SB_LUT4_O_I1_SB_LUT4_O_1_LC.O
+Info:  0.6 30.0    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_O_2_I2_SB_LUT4_O_I1[6] budget 0.000000 ns (9,15) -> (9,16)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_O_2_I2_SB_LUT4_O_LC.I1
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:24.27-24.50
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:33.26-33.27
+Info:  0.4 30.4  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_O_2_I2_SB_LUT4_O_LC.O
+Info:  1.3 31.8    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_O_2_I2[1] budget 0.000000 ns (9,16) -> (9,11)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_O_2_LC.I3
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  0.3 32.1  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_O_2_LC.O
+Info:  0.6 32.7    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I0_O[6] budget 0.000000 ns (9,11) -> (9,12)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_I2_2_LC.I2
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:31.22-31.23
+Info:  0.2 32.9  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_I2_2_LC.COUT
+Info:  0.0 32.9    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_CARRY_I1_CO[7] budget 0.000000 ns (9,12) -> (9,12)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_I2_1_LC.CIN
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 33.0  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_I2_1_LC.COUT
+Info:  0.5 33.5    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_CARRY_I1_CO[8] budget 0.560000 ns (9,12) -> (9,13)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_I2_LC.I3
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 33.8  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_I2_LC.O
+Info:  0.6 34.4    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_O_2_I2_SB_LUT4_I0_O_SB_LUT4_O_I0[8] budget 3.415000 ns (9,13) -> (10,13)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_O_2_I2_SB_LUT4_I0_O_SB_LUT4_O_3_I1_SB_LUT4_O_LC.I0
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:33.26-33.27
+Info:  0.4 34.8  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_O_2_I2_SB_LUT4_I0_O_SB_LUT4_O_3_I1_SB_LUT4_O_LC.O
+Info:  0.6 35.4    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_O_2_I2_SB_LUT4_I0_O_SB_LUT4_O_3_I1[0] budget 2.078000 ns (10,13) -> (9,13)
+Info:                Sink u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_O_2_I2_SB_LUT4_I0_O_SB_LUT4_O_3_LC.I1
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  0.4 35.8  Source u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_O_2_I2_SB_LUT4_I0_O_SB_LUT4_O_3_LC.O
+Info:  1.3 37.1    Net u_master.enh_r_SB_LUT4_I1_O_SB_LUT4_O_I1_SB_LUT4_I0_O_SB_LUT4_I0_I3_SB_LUT4_O_I3_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_O_2_I2_SB_LUT4_I0_O[3] budget 2.078000 ns (9,13) -> (7,12)
+Info:                Sink cmd_valid_SB_LUT4_I1_1_I3_SB_LUT4_O_1_I0_SB_LUT4_O_I2_SB_LUT4_O_5_LC.I2
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  0.2 37.3  Source cmd_valid_SB_LUT4_I1_1_I3_SB_LUT4_O_1_I0_SB_LUT4_O_I2_SB_LUT4_O_5_LC.COUT
+Info:  0.0 37.3    Net cmd_valid_SB_LUT4_I1_1_I3_SB_LUT4_O_1_I0_SB_LUT4_O_I2_SB_LUT4_O_I3[4] budget 0.000000 ns (7,12) -> (7,12)
+Info:                Sink cmd_valid_SB_LUT4_I1_1_I3_SB_LUT4_O_1_I0_SB_LUT4_O_I2_SB_LUT4_O_4_LC.CIN
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 37.5  Source cmd_valid_SB_LUT4_I1_1_I3_SB_LUT4_O_1_I0_SB_LUT4_O_I2_SB_LUT4_O_4_LC.COUT
+Info:  0.0 37.5    Net cmd_valid_SB_LUT4_I1_1_I3_SB_LUT4_O_1_I0_SB_LUT4_O_I2_SB_LUT4_O_I3[5] budget 0.000000 ns (7,12) -> (7,12)
+Info:                Sink cmd_valid_SB_LUT4_I1_1_I3_SB_LUT4_O_1_I0_SB_LUT4_O_I2_SB_LUT4_O_3_LC.CIN
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 37.6  Source cmd_valid_SB_LUT4_I1_1_I3_SB_LUT4_O_1_I0_SB_LUT4_O_I2_SB_LUT4_O_3_LC.COUT
+Info:  0.0 37.6    Net cmd_valid_SB_LUT4_I1_1_I3_SB_LUT4_O_1_I0_SB_LUT4_O_I2_SB_LUT4_O_I3[6] budget 0.000000 ns (7,12) -> (7,12)
+Info:                Sink cmd_valid_SB_LUT4_I1_1_I3_SB_LUT4_O_1_I0_SB_LUT4_O_I2_SB_LUT4_O_2_LC.CIN
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 37.7  Source cmd_valid_SB_LUT4_I1_1_I3_SB_LUT4_O_1_I0_SB_LUT4_O_I2_SB_LUT4_O_2_LC.COUT
+Info:  0.0 37.7    Net cmd_valid_SB_LUT4_I1_1_I3_SB_LUT4_O_1_I0_SB_LUT4_O_I2_SB_LUT4_O_I3[7] budget 0.000000 ns (7,12) -> (7,12)
+Info:                Sink cmd_valid_SB_LUT4_I1_1_I3_SB_LUT4_O_1_I0_SB_LUT4_O_I2_SB_LUT4_O_1_LC.CIN
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 37.8  Source cmd_valid_SB_LUT4_I1_1_I3_SB_LUT4_O_1_I0_SB_LUT4_O_I2_SB_LUT4_O_1_LC.COUT
+Info:  0.5 38.3    Net cmd_valid_SB_LUT4_I1_1_I3_SB_LUT4_O_1_I0_SB_LUT4_O_I2_SB_LUT4_O_I3[8] budget 0.560000 ns (7,12) -> (7,13)
+Info:                Sink cmd_valid_SB_LUT4_I1_1_I3_SB_LUT4_O_1_I0_SB_LUT4_O_I2_SB_LUT4_O_LC.I3
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 38.6  Source cmd_valid_SB_LUT4_I1_1_I3_SB_LUT4_O_1_I0_SB_LUT4_O_I2_SB_LUT4_O_LC.O
+Info:  0.6 39.2    Net cmd_valid_SB_LUT4_I1_1_I3_SB_LUT4_O_1_I0_SB_LUT4_O_I2[8] budget 3.464000 ns (7,13) -> (6,12)
+Info:                Sink u_master.tx_byte_SB_DFFER_Q_D_SB_LUT4_O_5_I1_SB_LUT4_O_1_I1_SB_LUT4_O_1_I1_SB_LUT4_O_LC.I0
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_master.v:58.18-60.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:33.26-33.27
+Info:  0.4 39.6  Source u_master.tx_byte_SB_DFFER_Q_D_SB_LUT4_O_5_I1_SB_LUT4_O_1_I1_SB_LUT4_O_1_I1_SB_LUT4_O_LC.O
+Info:  0.6 40.2    Net u_master.tx_byte_SB_DFFER_Q_D_SB_LUT4_O_5_I1_SB_LUT4_O_1_I1_SB_LUT4_O_1_I1[0] budget 2.132000 ns (6,12) -> (7,11)
+Info:                Sink u_master.tx_byte_SB_DFFER_Q_D_SB_LUT4_O_5_I1_SB_LUT4_O_1_I1_SB_LUT4_O_1_LC.I1
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  0.4 40.6  Source u_master.tx_byte_SB_DFFER_Q_D_SB_LUT4_O_5_I1_SB_LUT4_O_1_I1_SB_LUT4_O_1_LC.O
+Info:  0.6 41.2    Net u_master.tx_byte_SB_DFFER_Q_D_SB_LUT4_O_5_I1_SB_LUT4_O_1_I0[1] budget 2.132000 ns (7,11) -> (7,10)
+Info:                Sink u_master.tx_byte_SB_DFFER_Q_D_SB_LUT4_O_3_I1_SB_LUT4_O_1_I1_SB_LUT4_O_1_I1_SB_LUT4_I0_O_SB_LUT4_O_2_LC.I0
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  0.4 41.7  Source u_master.tx_byte_SB_DFFER_Q_D_SB_LUT4_O_3_I1_SB_LUT4_O_1_I1_SB_LUT4_O_1_I1_SB_LUT4_I0_O_SB_LUT4_O_2_LC.O
+Info:  0.6 42.3    Net u_master.tx_byte_SB_DFFER_Q_D_SB_LUT4_O_3_I1_SB_LUT4_O_1_I1_SB_LUT4_O_1_I1_SB_LUT4_I0_O[0] budget 2.132000 ns (7,10) -> (6,10)
+Info:                Sink cmd_valid_SB_LUT4_I1_1_I3_SB_LUT4_O_LC.I0
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  0.4 42.7  Source cmd_valid_SB_LUT4_I1_1_I3_SB_LUT4_O_LC.O
+Info:  0.6 43.3    Net cmd_valid_SB_LUT4_I1_1_I3[2] budget 2.132000 ns (6,10) -> (6,10)
+Info:                Sink u_master.resp_checksum_err_SB_DFFER_Q_D_SB_LUT4_O_LC.I2
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  0.4 43.7  Setup u_master.resp_checksum_err_SB_DFFER_Q_D_SB_LUT4_O_LC.I2
+Info: 17.1 ns logic, 26.6 ns routing
+
+Info: Critical path report for cross-domain path '<async>' -> 'posedge clk$SB_IO_IN_$glb_clk':
+Info: curr total
+Info:  0.0  0.0  Source cmd_valid$sb_io.D_IN_0
+Info:  1.6  1.6    Net cmd_valid$SB_IO_IN budget 20.476000 ns (0,5) -> (6,6)
+Info:                Sink cmd_valid_SB_LUT4_I1_LC.I1
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_master.v:19.25-19.34
+Info:  0.4  2.0  Source cmd_valid_SB_LUT4_I1_LC.O
+Info:  1.0  3.0    Net cmd_valid_SB_LUT4_I1_O[0] budget 16.200001 ns (6,6) -> (5,8)
+Info:                Sink cmd_valid_SB_LUT4_I1_O_SB_LUT4_I3_LC.I3
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  0.3  3.3  Source cmd_valid_SB_LUT4_I1_O_SB_LUT4_I3_LC.O
+Info:  1.4  4.7    Net cmd_valid_SB_LUT4_I1_O_SB_LUT4_I3_O budget 16.198999 ns (5,8) -> (0,17)
+Info:                Sink $gbuf_cmd_valid_SB_LUT4_I1_O_SB_LUT4_I3_O_$glb_ce.USER_SIGNAL_TO_GLOBAL_BUFFER
+Info:  0.6  5.3  Source $gbuf_cmd_valid_SB_LUT4_I1_O_SB_LUT4_I3_O_$glb_ce.GLOBAL_BUFFER_OUTPUT
+Info:  0.6  5.9    Net cmd_valid_SB_LUT4_I1_O_SB_LUT4_I3_O_$glb_ce budget 16.198999 ns (0,17) -> (5,5)
+Info:                Sink u_master.data_r_SB_DFFER_Q_10_D_SB_LUT4_O_LC.CEN
+Info:  0.1  6.0  Setup u_master.data_r_SB_DFFER_Q_10_D_SB_LUT4_O_LC.CEN
+Info: 1.4 ns logic, 4.6 ns routing
+
+Info: Critical path report for cross-domain path 'posedge clk$SB_IO_IN_$glb_clk' -> '<async>':
+Info: curr total
+Info:  0.5  0.5  Source u_master.u_tx.tx_line_SB_DFFES_Q_D_SB_LUT4_O_LC.O
+Info:  1.5  2.0    Net u_master.tx_line budget 41.238998 ns (12,6) -> (14,4)
+Info:                Sink tx_oe_SB_LUT4_O_LC.I3
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_uart_tx.v:15.24-15.31
+Info:                  rtl/lin_master.v:66.48-70.6
+Info:  0.3  2.3  Source tx_oe_SB_LUT4_O_LC.O
+Info:  1.3  3.7    Net tx_oe budget 41.238998 ns (14,4) -> (15,0)
+Info:                Sink lin_io$sb_io.OUTPUT_ENABLE
+Info:                Defined in:
+Info:                  rtl/lin_master_node_top.v:40.7-49.6
+Info:                  rtl/lin_master.v:16.25-16.30
+Info: 0.9 ns logic, 2.8 ns routing
+
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 22.89 MHz (PASS at 12.00 MHz)
+
+Info: Max delay <async>                       -> posedge clk$SB_IO_IN_$glb_clk: 6.01 ns
+Info: Max delay posedge clk$SB_IO_IN_$glb_clk -> <async>                      : 3.68 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 10 endpoint(s)
+Info:          + represents [1,10) endpoint(s)
+Info: [ 39646,  41774) |*+
+Info: [ 41774,  43902) | 
+Info: [ 43902,  46030) | 
+Info: [ 46030,  48158) | 
+Info: [ 48158,  50286) | 
+Info: [ 50286,  52414) | 
+Info: [ 52414,  54542) | 
+Info: [ 54542,  56670) | 
+Info: [ 56670,  58798) | 
+Info: [ 58798,  60926) | 
+Info: [ 60926,  63054) | 
+Info: [ 63054,  65182) | 
+Info: [ 65182,  67310) | 
+Info: [ 67310,  69438) | 
+Info: [ 69438,  71566) | 
+Info: [ 71566,  73694) |+
+Info: [ 73694,  75822) |*************+
+Info: [ 75822,  77950) |*******************+
+Info: [ 77950,  80078) |*******************+
+Info: [ 80078,  82206) |************************************************************ 
+1 warning, 0 errors
+
+Info: Program finished normally.

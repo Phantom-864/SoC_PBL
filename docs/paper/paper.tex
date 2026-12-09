@@ -1,0 +1,386 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{RTL Design and Verification of a LIN Bus Controller for Electric-Vehicle Applications}
+
+\author{
+\IEEEauthorblockN{Heeral Khare}
+\IEEEauthorblockA{USN: 1RV23EC055 \\
+Dept. of Electronics and Communication Engineering \\
+RV College of Engineering, Bengaluru, India}
+\and
+\IEEEauthorblockN{Hemanth M.R}
+\IEEEauthorblockA{USN: 1RV23EC056 \\
+Dept. of Electronics and Communication Engineering \\
+RV College of Engineering, Bengaluru, India}
+\and
+\IEEEauthorblockN{Pranav B Hegde}
+\IEEEauthorblockA{USN: 1RV23EC099 \\
+Dept. of Electronics and Communication Engineering \\
+RV College of Engineering, Bengaluru, India}
+}
+
+\maketitle
+
+\begin{abstract}
+The Local Interconnect Network (LIN) is a low-cost, single-wire serial
+sub-bus widely used to connect low-bandwidth sensor and actuator nodes
+around a vehicle's body-control domain, including in electric vehicles
+(EVs), where it offloads simple sensing and actuation traffic from the
+higher-bandwidth CAN backbone. This paper presents the RTL design,
+functional verification and logic synthesis of a synthesizable LIN 2.1
+master and slave controller targeting an EV body/sensor-network use case: a
+battery-temperature sensor node (slave-to-master, "publish" frame) and a
+door/window actuator node (master-to-slave, "subscribe" frame) sharing one
+LIN bus with a master node acting as a body-control-module (BCM) stand-in.
+The controller implements break-field generation and detection, sync-field
+handling, protected-identifier (PID) generation/parity checking, and both
+classic and enhanced checksum computation, entirely in synthesizable
+Verilog. The design was verified with a self-checking testbench suite in
+Icarus Verilog 12.0 -- exhaustive protected-ID parity checks (64 identifiers
+$\times$ 8 injected single-bit errors, 512/512 detected), a 204-vector
+checksum regression, and a five-scenario system-level integration test
+covering normal publish/subscribe exchanges, a response timeout, and two
+bus-functional-model (BFM) negative tests that inject a corrupted
+protected-ID parity and a corrupted checksum directly onto the bus,
+independent of the master RTL. All tests pass. The design was independently
+cross-checked with Verilator 5.020 (zero lint warnings) and synthesized
+with the fully open-source Yosys 0.33 / nextpnr-ice40 flow targeting a
+Lattice iCE40HX8K device, achieving a post-route maximum frequency of 22.89
+MHz for the master node and 91.63 MHz for the slave node against a 12 MHz
+target clock, using 822 and 511 logic cells (10\% and 6\% of the device)
+respectively. No Vivado/Vitis or Cadence EDA license and no physical FPGA
+board were available for this work; all reported numbers come from the
+open-source flow described above and are reproducible from the accompanying
+scripts.
+\end{abstract}
+
+\begin{IEEEkeywords}
+LIN bus, RTL design, functional verification, Verilog, open-source EDA,
+Yosys, nextpnr, FPGA synthesis, electric vehicle, body control module
+\end{IEEEkeywords}
+
+\section{Introduction}
+Modern vehicles, electric vehicles (EVs) included, distribute dozens of
+low-bandwidth sensing and actuation tasks -- seat position, window and
+mirror control, HVAC actuators, and battery-pack sensor taps -- across
+body-control sub-networks. Running all of this traffic on a Controller Area
+Network (CAN) backbone is unnecessarily expensive in silicon, wiring and
+power. The Local Interconnect Network (LIN) was standardized precisely for
+this tier: a single master, multiple slaves, a single wire, and bit rates
+of 1--20 kbps, at a fraction of CAN's transceiver and controller cost
+\cite{lin21}. In an EV body-control domain, a LIN segment typically carries
+simple sensor publishes (e.g. a battery-pack temperature or door-ajar
+sensor reporting to the body-control module) and simple actuator commands
+(e.g. a window-lift or central-locking command), gatewayed onto the vehicle
+CAN backbone by the module that owns the LIN master.
+
+This paper documents the RTL design, functional verification, and logic
+synthesis of a LIN 2.1-compliant master/slave controller aimed at exactly
+this role. Unlike many classroom LIN implementations that stop at a single
+node or an un-verified schedule table, this work verifies master and slave
+RTL together against both the positive protocol path and two classes of
+induced bus-level faults (corrupted protected-ID parity and corrupted
+checksum), and reports real, reproducible synthesis numbers from an
+open-source FPGA flow rather than from a commercial tool the project team
+did not have license access to.
+
+\subsection{Scope and honesty of the reported results}
+This project was carried out in an environment with no Xilinx Vivado/Vitis
+license, no Cadence Xcelium/Genus/Innovus license, and no physical FPGA
+development board (e.g. a PYNQ-Z2/Zynq-7000 board). Rather than present
+estimated or fabricated numbers for tools that were not actually run, every
+simulation and synthesis result in this paper was produced by the
+open-source toolchain listed in Table~\ref{tab:tools} and is reproducible
+from the scripts in the accompanying code package. This is stated plainly
+because it materially affects which claims this paper makes: all timing
+and area numbers are from the Yosys/nextpnr-ice40 open-source flow against
+a Lattice iCE40HX8K device, not from Vivado against a Zynq device.
+
+\section{LIN Protocol Background}
+A LIN frame consists of a header (driven by the master) and a response
+(driven by either the master or a slave):
+\begin{enumerate}
+\item \textbf{Break field}: at least 13 nominal bit times of the dominant
+(logic 0) level, followed by a one-bit recessive break delimiter. This is
+the only bus event every node, even one that has lost bit-rate
+synchronization, must be able to detect.
+\item \textbf{Sync field}: the fixed byte \texttt{0x55}, giving every node
+a known bit pattern against which to align or verify its bit rate.
+\item \textbf{Protected identifier (PID)}: a 6-bit frame identifier
+\texttt{ID[5:0]} plus two parity bits,
+\begin{align}
+P_0 &= ID_0 \oplus ID_1 \oplus ID_2 \oplus ID_4 \\
+P_1 &= \overline{ID_1 \oplus ID_3 \oplus ID_4 \oplus ID_5}
+\end{align}
+packed as $\mathrm{PID} = \{P_1, P_0, ID_5, \ldots, ID_0\}$.
+\item \textbf{Data field}: 1--8 bytes, standard 1-start/8-data/1-stop UART
+framing, LSB first.
+\item \textbf{Checksum}: the one's-complement of an 8-bit sum with
+end-around carry. The \emph{classic} checksum (LIN 1.x, and always used for
+the two diagnostic IDs \texttt{0x3C}/\texttt{0x3D}) sums the data bytes
+only; the \emph{enhanced} checksum (LIN 2.x, used by this design for all
+application frames) also sums the PID byte.
+\end{enumerate}
+
+A useful, provable property of the two-bit PID parity scheme is that it
+detects \emph{every} single-bit error across the full 8-bit protected
+identifier: each of the six identifier bits participates in at least one of
+the $P_0$/$P_1$ equations, and a bit flip in $P_0$ or $P_1$ itself changes
+the transmitted parity bit while leaving the recomputed value unchanged.
+Section~\ref{sec:verification} verifies this exhaustively rather than
+taking it on faith.
+
+\section{Architecture}
+The controller is split into reusable bit/byte-level primitives and two
+frame-level FSMs, each wrapped in a synthesizable top-level node with a
+single open-drain bus pin.
+
+\subsection{Bit/byte-level primitives}
+\begin{itemize}
+\item \texttt{baud\_gen}: a free-running divider producing one tick every
+\texttt{CLKS\_PER\_BIT} clock cycles while enabled, parameterized from
+\texttt{CLK\_FREQ\_HZ}/\texttt{BAUD\_RATE} (625 clocks/bit at the design's
+default 12 MHz/19.2 kbps operating point, chosen to match a typical
+low-cost iCE40 board oscillator and the standard LIN bit rate).
+\item \texttt{lin\_uart\_tx}: byte-level transmitter with a dedicated break
+mode (holds the line dominant for \texttt{BREAK\_BITS} bit periods plus one
+recessive delimiter bit) and a standard start/8-data/stop byte mode.
+\item \texttt{lin\_uart\_rx}: byte-level receiver, edge-synchronized to the
+start-bit falling edge, sampling each bit at its nominal center through a
+two-flip-flop input synchronizer. It exposes a \texttt{restart} input used
+to re-arm the receiver immediately after a break field; without it, the
+break's long dominant run is itself mis-framed as spurious start/data
+bits, desynchronizing the receiver before the sync field even arrives --
+an easy mistake this project made and caught in simulation
+(Section~\ref{sec:verification}).
+\item \texttt{lin\_break\_detect}: a free-running monitor that declares a
+break once the bus has been dominant for at least \texttt{BREAK\_DET\_BITS}
+(11) bit periods and then releases.
+\item \texttt{lin\_checksum}: combinational classic/enhanced checksum over
+up to 8 data bytes plus the PID, with end-around-carry folding.
+\item \texttt{lin\_pid} / \texttt{lin\_pid\_check}: PID generation and
+parity verification per the equations above.
+\end{itemize}
+
+\subsection{Master FSM}
+The master (\texttt{lin\_master}) accepts one command per frame
+(\texttt{id}, direction, up to 8 data bytes, length, checksum mode) and
+sequences break $\rightarrow$ sync $\rightarrow$ PID, then either
+transmits its data bytes and checksum (a publish-to-slave frame) or
+releases the bus and waits for a slave response, re-arming its receiver on
+entry to the wait state. A programmable response timeout
+(\texttt{RESP\_TIMEOUT\_BITS}, default 150 bit periods) flags
+\texttt{resp\_timeout\_err} if no slave answers.
+
+\subsection{Slave FSM}
+The slave (\texttt{lin\_slave}) continuously monitors the bus for a break,
+re-synchronizes to the header, and checks the PID parity. A frame whose PID
+fails parity is silently dropped. A frame whose identifier matches the
+node's configured \texttt{PUBLISH\_ID} causes the node to transmit
+\texttt{PUBLISH\_LEN} bytes from an external data input (e.g. a sensor
+reading) plus checksum; a frame matching \texttt{SUBSCRIBE\_ID} causes the
+node to receive \texttt{SUBSCRIBE\_LEN} bytes and latch them (e.g. an
+actuator command) only if the checksum verifies.
+
+\subsection{EV application mapping}
+The integration testbench instantiates one master node (a BCM stand-in)
+and two slave nodes against this split: a \emph{battery-temperature
+sensor} node (ID \texttt{0x10}, publish, 2 data bytes) and a
+\emph{door/window actuator} node (ID \texttt{0x11}, subscribe, 1 data
+byte), reflecting the two traffic shapes -- periodic sensor polling and
+occasional actuator commands -- that dominate a real EV body-LIN segment.
+
+\section{Verification}
+\label{sec:verification}
+Three self-checking testbenches, all running under Icarus Verilog 12.0,
+cover the design:
+
+\textbf{Checksum unit test} (\texttt{tb\_checksum.v}): four hand-verified
+directed vectors (classic zero, classic with a byte-wide carry fold,
+enhanced with a non-zero PID) plus 200 pseudo-random vectors checked
+against an independently written reference loop. All 204 pass; the full
+vector set is in \texttt{checksum\_test\_vectors.csv}.
+
+\textbf{PID parity unit test} (\texttt{tb\_pid.v}): an exhaustive
+round-trip over all 64 identifiers, followed by an exhaustive single-bit
+injection sweep -- all 64 identifiers $\times$ all 8 PID bit positions, 512
+cases. Every induced single-bit error is detected (0 missed), confirming
+the analytical claim of Section~2 by direct simulation.
+
+\textbf{System-level integration test} (\texttt{tb\_lin\_system.v}): one
+master node and two slave nodes on a shared open-drain bus with a weak
+pull-up, exactly mirroring a real LIN bus with an external pull-up/
+transceiver. Table~\ref{tab:tests} summarizes the five scenarios exercised.
+T1 and T2 exercise the full master+slave RTL end-to-end; T3 exercises the
+master's own timeout logic with no responder present; T4 and T5 use a
+bus-functional-model (BFM) task set that bit-bangs deliberately malformed
+raw frames directly onto the bus -- independent of the master RTL -- to
+test the slave's two negative paths without touching any internal signal.
+
+\begin{table}[h]
+\caption{System-level integration test scenarios (\texttt{tb\_lin\_system.v})}
+\label{tab:tests}
+\centering
+\begin{tabular}{@{}p{0.07\linewidth}p{0.36\linewidth}p{0.47\linewidth}@{}}
+\toprule
+\textbf{ID} & \textbf{Scenario} & \textbf{Result} \\
+\midrule
+T1 & Master requests sensor data (publish frame, ID 0x10) & PASS -- data matches, no error flags \\
+T2 & Master sends actuator command (subscribe frame, ID 0x11) & PASS -- actuator latches 0xA5, no checksum error \\
+T3 & Master requests an ID with no responder & PASS -- \texttt{resp\_timeout\_err} asserted \\
+T4 & BFM injects a corrupted PID parity bit & PASS -- \texttt{parity\_err} asserted, frame dropped \\
+T5 & BFM injects a correct PID/data but wrong checksum & PASS -- \texttt{checksum\_err} asserted, data rejected \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All three testbenches pass in full; raw simulation logs are reproduced in
+\texttt{data/sim\_logs/} and the integration test's waveform in
+\texttt{data/waveforms/tb\_lin\_system.vcd.gz}. As an independent static
+check, both synthesizable top-level modules (\texttt{lin\_master\_node\_top},
+\texttt{lin\_slave\_node\_top}) were linted with Verilator 5.020
+(\texttt{-{}-lint-only -Wall}), with zero warnings after fixing one
+genuine width-related issue and one intentional-latch false positive the
+tool flagged in \texttt{lin\_checksum}.
+
+\subsection{A verification-caught design bug}
+The first version of the receiver free-ran continuously regardless of the
+slave FSM's state. During system-level simulation, the slave's response
+data came back corrupted even though the master's own transmission was
+correct. Waveform inspection (\texttt{tb\_lin\_system.vcd}) showed the
+root cause: the break field's long dominant run was itself being
+interpreted by the free-running \texttt{lin\_uart\_rx} as a spurious
+start bit followed by eight data bits, desynchronizing the receiver's byte
+framing before the sync field had even begun. The fix -- adding a
+\texttt{restart} input that re-arms the receiver to \texttt{S\_IDLE}
+exactly on the break-detect pulse (slave) or on entry to the response-wait
+state (master) -- is a concrete example of a class of bug that pure code
+review is unlikely to catch and that only shows up once real frame-level
+stimulus is simulated end to end.
+
+\section{Synthesis Results}
+\label{sec:synthesis}
+Both synthesizable node tops were synthesized with the fully open-source
+Yosys 0.33 / nextpnr-ice40 0.6 / icestorm flow against a Lattice iCE40HX8K
+device (CT256 package), at a 12 MHz target clock matching the RTL's default
+operating point. Table~\ref{tab:synth} reports the resulting resource
+utilization and post-route maximum frequency; Table~\ref{tab:generic}
+reports device-independent generic cell counts from Yosys's technology-
+independent \texttt{synth} pass, for a tool-neutral size comparison.
+
+\begin{table}[h]
+\caption{iCE40HX8K synthesis + place-and-route results}
+\label{tab:synth}
+\centering
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Node} & \textbf{LCs (util.)} & \textbf{SB\_IO} & \textbf{Post-route $F_{max}$} \\
+\midrule
+Master node & 822/7680 (10\%) & 158/256 & 22.89 MHz \\
+Slave node  & 511/7680 (6\%)  & 134/256 & 91.63 MHz \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+\footnotesize Both nodes meet timing against the 12.00 MHz target clock
+(1.9$\times$ and 7.6$\times$ margin respectively).
+\end{table}
+
+\begin{table}[h]
+\caption{Device-independent generic synthesis (Yosys \texttt{synth})}
+\label{tab:generic}
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Node} & \textbf{Generic cells} & \textbf{Flip-flops} \\
+\midrule
+Master node & 2234 & 260 \\
+Slave node  & 2831 & 244 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The slave node's markedly higher post-route $F_{max}$ reflects a shorter
+critical path through its PID-match/checksum comparison logic relative to
+the master's wider command-latching and multi-mode (publish/subscribe)
+response path. The high SB\_IO utilization in both nodes is a direct
+consequence of exposing the full 64-bit command/response register
+interface at the standalone top level for synthesis purposes; in a
+bus-attached integration this interface would be multiplexed onto a
+narrower on-chip bus and would not consume this many device I/O pins.
+
+\section{Tools and Hardware Used}
+\label{sec:tools}
+Table~\ref{tab:tools} lists every software tool and its exact version used
+to produce every result in this paper, and the hardware actually available.
+No commercial EDA tool (Xilinx Vivado/Vitis, Cadence Xcelium/Genus/Innovus)
+and no physical FPGA board (e.g. PYNQ-Z2/Zynq-7000) or lab instrument was
+available for this project; all RTL simulation and synthesis results are
+from the open-source tools below, run on a Linux host with no dedicated
+lab hardware.
+
+\begin{table}[h]
+\caption{Tools Used}
+\label{tab:tools}
+\centering
+\begin{tabular}{@{}p{0.3\linewidth}p{0.15\linewidth}p{0.45\linewidth}@{}}
+\toprule
+\textbf{Tool} & \textbf{Version} & \textbf{Purpose} \\
+\midrule
+Icarus Verilog & 12.0 (stable) & RTL simulation (unit + system-level testbenches) \\
+Verilator & 5.020 & Independent lint / static RTL check \\
+Yosys & 0.33 & Generic and iCE40 logic synthesis \\
+nextpnr-ice40 & 0.6 & Place-and-route, timing closure, $F_{max}$ \\
+IceStorm & 2023-02-18 build & iCE40 bitstream back-end tooling \\
+GTKWave & 3.3.116 & Waveform viewing (VCD) \\
+Python & 3.13.18 & Test-vector scripting, presentation generation (python-pptx) \\
+LaTeX (TeX Live) & 2023, IEEEtran class & This paper \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+\footnotesize \textbf{Hardware:} none physically available; synthesis
+results target a Lattice iCE40HX8K (CT256) device model as simulated by
+the open-source flow above. No PYNQ-Z2/Zynq-7000 board, LIN transceiver IC,
+or bench instrument was used.
+\end{table}
+
+\section{Conclusion and Future Work}
+This work presented a synthesizable LIN 2.1 master/slave controller for an
+EV body/sensor-network application, verified with an exhaustive parity
+check, a 204-vector checksum regression, and a five-scenario system-level
+test including two bus-level fault-injection scenarios, with all tests
+passing under Icarus Verilog and a clean independent Verilator lint.
+Open-source synthesis through Yosys and nextpnr-ice40 shows the design
+comfortably meets timing on a low-cost iCE40 FPGA at the standard 19.2 kbps
+LIN bit rate. Because no commercial EDA license or physical FPGA board was
+available for this project, every number reported here is reproducible
+from the open-source flow in the accompanying code package; mapping the
+same RTL through Vivado onto a Zynq-7000/PYNQ-Z2 target, and validating
+against a real LIN transceiver IC on an physical bus, are natural next
+steps and are identified as future work, along with slave-side auto-baud
+rate detection for nodes that do not share the master's clock reference.
+
+\begin{thebibliography}{1}
+\bibitem{lin21} LIN Consortium, ``LIN Specification Package, Revision
+2.1,'' 2006.
+\bibitem{can2012} R. Bosch GmbH, ``CAN Specification, Version 2.0,'' 1991.
+\bibitem{yosys} C. Wolf, ``Yosys Open SYnthesis Suite,'' \url{https://yosyshq.net/yosys/}.
+\bibitem{nextpnr} D. Shah \textit{et al.}, ``nextpnr -- a portable FPGA place and route tool,'' \url{https://github.com/YosysHQ/nextpnr}.
+\bibitem{icarus} S. Williams and M. Baxter, ``Icarus Verilog,'' \url{http://iverilog.icarus.com/}.
+\bibitem{verilator} W. Snyder, ``Verilator,'' \url{https://www.veripool.org/verilator/}.
+\end{thebibliography}
+
+\end{document}

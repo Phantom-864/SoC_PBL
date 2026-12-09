@@ -1,0 +1,12 @@
+# Regenerable simulation/synthesis build outputs (not source).
+# Run scripts/run_all.sh to regenerate everything from scratch.
+sim/build/
+synth/build/
+*.vvp
+*.vcd
+docs/paper/*.aux
+docs/paper/*.log
+docs/paper/*.out
+__pycache__/
+*.pyc
+docs/paper/paper.pdf

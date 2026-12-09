@@ -1,0 +1,7 @@
+--- verilator lint report ---
+Tool: Verilator 5.020
+
+[lin_master_node_top]
+PASS: 0 warnings
+[lin_slave_node_top]
+PASS: 0 warnings

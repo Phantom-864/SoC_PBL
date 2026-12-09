@@ -1,0 +1,8 @@
+=== LIN Protected-ID Parity Unit Test ===
+Tool: Icarus Verilog 12.0 (stable)
+Run date: 2026-12-09 15:53:09 UTC
+
+Round-trip check over all 64 IDs complete (0 errors so far)
+Single-bit-error injection sweep complete: 512 cases exercised
+TB_PID: ALL TESTS PASSED (64 round-trip + 512 single-bit-error cases)
+tb/tb_pid.v:64: $finish called at 640000 (1ps)

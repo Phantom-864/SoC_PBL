@@ -1,0 +1,12 @@
+=== LIN System-Level Integration Test (master + 2 slave nodes) ===
+Tool: Icarus Verilog 12.0 (stable)
+Run date: 2026-12-09 15:53:09 UTC
+
+VCD info: dumpfile tb_lin_system.vcd opened for output.
+PASS T1 publish-frame: master read battery-temp sensor data=0x9a3c
+PASS T2 subscribe-frame: actuator latched command=0xa5
+PASS T3 no-responder: response timeout correctly flagged
+PASS T4 bad-parity: slave correctly rejected a corrupted protected ID
+PASS T5 bad-checksum: slave correctly rejected a corrupted checksum
+TB_LIN_SYSTEM: ALL TESTS PASSED
+tb/tb_lin_system.v:260: $finish called at 20325287601 (1ps)

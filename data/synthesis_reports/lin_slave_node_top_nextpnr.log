@@ -1,0 +1,393 @@
+Warning: No PCF file specified; IO pins will be placed automatically
+
+Info: Packing constants..
+Info: Packing IOs..
+Info: Packing LUT-FFs..
+Info:      250 LCs used as LUT4 only
+Info:      150 LCs used as LUT4 and DFF
+Info: Packing non-LUT FFs..
+Info:       91 LCs used as DFF only
+Info: Packing carries..
+Info:        1 LCs used as CARRY only
+Info: Packing indirect carry+LUT pairs...
+Info:        0 LUTs merged into carry LCs
+Info: Packing RAMs..
+Info: Placing PLLs..
+Info: Packing special functions..
+Info: Packing PLLs..
+Info: Promoting globals..
+Info: promoting clk$SB_IO_IN (fanout 241)
+Info: promoting rst_n_SB_LUT4_I3_O [reset] (fanout 241)
+Info: promoting u_slave.u_tx.done_SB_LUT4_I1_O_SB_LUT4_I3_O_SB_LUT4_O_I1_SB_LUT4_I2_1_O[1] [cen] (fanout 64)
+Info: promoting u_slave.u_tx.done_SB_LUT4_I1_O_SB_LUT4_I3_O_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_I1_O [cen] (fanout 64)
+Info: Constraining chains...
+Info:       17 LCs used to legalise carry chains.
+Info: Checksum: 0xffb08f15
+
+Info: Annotating ports with timing budgets for target frequency 12.00 MHz
+Info: Checksum: 0xc0877398
+
+Info: Device utilisation:
+Info: 	         ICESTORM_LC:   511/ 7680     6%
+Info: 	        ICESTORM_RAM:     0/   32     0%
+Info: 	               SB_IO:   134/  256    52%
+Info: 	               SB_GB:     4/    8    50%
+Info: 	        ICESTORM_PLL:     0/    2     0%
+Info: 	         SB_WARMBOOT:     0/    1     0%
+
+Info: Placed 0 cells based on constraints.
+Info: Creating initial analytic placement for 418 cells, random placement wirelen = 16113.
+Info:     at initial placer iter 0, wirelen = 3251
+Info:     at initial placer iter 1, wirelen = 3180
+Info:     at initial placer iter 2, wirelen = 3157
+Info:     at initial placer iter 3, wirelen = 3160
+Info: Running main analytical placer, max placement attempts per cell = 52650.
+Info:     at iteration #1, type ALL: wirelen solved = 3178, spread = 3864, legal = 4076; time = 0.01s
+Info:     at iteration #2, type ALL: wirelen solved = 3216, spread = 3809, legal = 4040; time = 0.01s
+Info:     at iteration #3, type ALL: wirelen solved = 3291, spread = 3779, legal = 4005; time = 0.01s
+Info: HeAP Placer Time: 0.06s
+Info:   of which solving equations: 0.04s
+Info:   of which spreading cells: 0.00s
+Info:   of which strict legalisation: 0.00s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 53, wirelen = 4005
+Info:   at iteration #5: temp = 0.000000, timing cost = 39, wirelen = 3153
+Info:   at iteration #10: temp = 0.000000, timing cost = 39, wirelen = 3007
+Info:   at iteration #15: temp = 0.000000, timing cost = 38, wirelen = 2952
+Info:   at iteration #20: temp = 0.000000, timing cost = 37, wirelen = 2929
+Info:   at iteration #24: temp = 0.000000, timing cost = 37, wirelen = 2910 
+Info: SA placement time 0.37s
+
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 74.36 MHz (PASS at 12.00 MHz)
+
+Info: Max delay <async>                       -> posedge clk$SB_IO_IN_$glb_clk: 10.87 ns
+Info: Max delay posedge clk$SB_IO_IN_$glb_clk -> <async>                      : 3.82 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 2 endpoint(s)
+Info:          + represents [1,2) endpoint(s)
+Info: [ 69885,  70502) |***+
+Info: [ 70502,  71119) |***********+
+Info: [ 71119,  71736) |***+
+Info: [ 71736,  72353) |***+
+Info: [ 72353,  72970) |*+
+Info: [ 72970,  73587) |**+
+Info: [ 73587,  74204) |**+
+Info: [ 74204,  74821) |*+
+Info: [ 74821,  75438) |*************+
+Info: [ 75438,  76055) |********+
+Info: [ 76055,  76672) |******+
+Info: [ 76672,  77289) |****************+
+Info: [ 77289,  77906) |*********************+
+Info: [ 77906,  78523) |****************+
+Info: [ 78523,  79140) |******************************************************+
+Info: [ 79140,  79757) |******************************************+
+Info: [ 79757,  80374) |*****************+
+Info: [ 80374,  80991) |************************************+
+Info: [ 80991,  81608) |****************************************+
+Info: [ 81608,  82225) |************************************************************ 
+Info: Checksum: 0x1be1ed1c
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 1862 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:       1000 |      138        817 |  138   817 |      1022|       0.28       0.28|
+Info:       2000 |      194       1730 |   56   913 |        88|       0.37       0.65|
+Info:       2088 |      195       1818 |    1    88 |         0|       0.08       0.73|
+Info: Routing complete.
+Info: Router1 time 0.73s
+Info: Checksum: 0x7ba96e16
+
+Info: Critical path report for clock 'clk$SB_IO_IN_$glb_clk' (posedge -> posedge):
+Info: curr total
+Info:  0.5  0.5  Source u_slave.rx_data_r_SB_DFFER_Q_63_D_SB_LUT4_O_LC.O
+Info:  0.6  1.1    Net u_slave.rx_data_r[0] budget 0.000000 ns (15,12) -> (15,13)
+Info:                Sink u_slave.u_pidgen.p0_SB_LUT4_I2_1_O_SB_LUT4_O_5_LC.I1
+Info:                Defined in:
+Info:                  rtl/lin_slave_node_top.v:38.7-44.6
+Info:                  rtl/lin_checksum.v:7.24-7.28
+Info:                  rtl/lin_slave.v:82.18-85.6
+Info:  0.3  1.4  Source u_slave.u_pidgen.p0_SB_LUT4_I2_1_O_SB_LUT4_O_5_LC.COUT
+Info:  0.3  1.6    Net u_slave.u_pidgen.p0_SB_CARRY_I1_1_CO[1] budget 0.260000 ns (15,13) -> (15,13)
+Info:                Sink u_slave.u_pidgen.p0_SB_LUT4_I2_1_O_SB_LUT4_O_4_LC.I3
+Info:                Defined in:
+Info:                  rtl/lin_slave_node_top.v:38.7-44.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_slave.v:82.18-85.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3  2.0  Source u_slave.u_pidgen.p0_SB_LUT4_I2_1_O_SB_LUT4_O_4_LC.O
+Info:  0.6  2.5    Net u_slave.u_pidgen.p0_SB_LUT4_I2_1_O[1] budget 9.877000 ns (15,13) -> (16,14)
+Info:                Sink u_slave.u_tx.done_SB_LUT4_I1_O_SB_LUT4_I3_O_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_O_I0_SB_LUT4_O_4_LC.I2
+Info:                Defined in:
+Info:                  rtl/lin_slave_node_top.v:38.7-44.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_slave.v:82.18-85.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:33.26-33.27
+Info:  0.2  2.8  Source u_slave.u_tx.done_SB_LUT4_I1_O_SB_LUT4_I3_O_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_O_I0_SB_LUT4_O_4_LC.COUT
+Info:  0.0  2.8    Net u_slave.u_tx.done_SB_LUT4_I1_O_SB_LUT4_I3_O_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_O_1_I0_SB_LUT4_O_I3[2] budget 0.000000 ns (16,14) -> (16,14)
+Info:                Sink u_slave.u_tx.done_SB_LUT4_I1_O_SB_LUT4_I3_O_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_O_I0_SB_LUT4_O_3_LC.CIN
+Info:                Defined in:
+Info:                  rtl/lin_slave_node_top.v:38.7-44.6
+Info:                  rtl/lin_checksum.v:24.27-24.50
+Info:                  rtl/lin_slave.v:82.18-85.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  2.9  Source u_slave.u_tx.done_SB_LUT4_I1_O_SB_LUT4_I3_O_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_O_I0_SB_LUT4_O_3_LC.COUT
+Info:  0.0  2.9    Net u_slave.u_tx.done_SB_LUT4_I1_O_SB_LUT4_I3_O_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_O_1_I0_SB_LUT4_O_I3[3] budget 0.000000 ns (16,14) -> (16,14)
+Info:                Sink u_slave.u_tx.done_SB_LUT4_I1_O_SB_LUT4_I3_O_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_O_I0_SB_LUT4_O_2_LC.CIN
+Info:                Defined in:
+Info:                  rtl/lin_slave_node_top.v:38.7-44.6
+Info:                  rtl/lin_checksum.v:24.27-24.50
+Info:                  rtl/lin_slave.v:82.18-85.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  3.0  Source u_slave.u_tx.done_SB_LUT4_I1_O_SB_LUT4_I3_O_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_O_I0_SB_LUT4_O_2_LC.COUT
+Info:  0.0  3.0    Net u_slave.u_tx.done_SB_LUT4_I1_O_SB_LUT4_I3_O_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_O_1_I0_SB_LUT4_O_I3[4] budget 0.000000 ns (16,14) -> (16,14)
+Info:                Sink u_slave.u_tx.done_SB_LUT4_I1_O_SB_LUT4_I3_O_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_O_I0_SB_LUT4_O_1_LC.CIN
+Info:                Defined in:
+Info:                  rtl/lin_slave_node_top.v:38.7-44.6
+Info:                  rtl/lin_checksum.v:24.27-24.50
+Info:                  rtl/lin_slave.v:82.18-85.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  3.2  Source u_slave.u_tx.done_SB_LUT4_I1_O_SB_LUT4_I3_O_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_O_I0_SB_LUT4_O_1_LC.COUT
+Info:  0.3  3.4    Net u_slave.u_tx.done_SB_LUT4_I1_O_SB_LUT4_I3_O_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_O_1_I0_SB_LUT4_O_I3[5] budget 0.260000 ns (16,14) -> (16,14)
+Info:                Sink u_slave.u_tx.done_SB_LUT4_I1_O_SB_LUT4_I3_O_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_O_I0_SB_LUT4_O_LC.I3
+Info:                Defined in:
+Info:                  rtl/lin_slave_node_top.v:38.7-44.6
+Info:                  rtl/lin_checksum.v:24.27-24.50
+Info:                  rtl/lin_slave.v:82.18-85.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3  3.7  Source u_slave.u_tx.done_SB_LUT4_I1_O_SB_LUT4_I3_O_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_O_I0_SB_LUT4_O_LC.O
+Info:  0.6  4.3    Net u_slave.u_tx.done_SB_LUT4_I1_O_SB_LUT4_I3_O_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_O_I0[5] budget 9.877000 ns (16,14) -> (15,14)
+Info:                Sink u_slave.u_tx.done_SB_LUT4_I1_O_SB_LUT4_I3_O_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_O_2_I3_SB_LUT4_O_LC.I1
+Info:                Defined in:
+Info:                  rtl/lin_slave_node_top.v:38.7-44.6
+Info:                  rtl/lin_checksum.v:24.27-24.50
+Info:                  rtl/lin_slave.v:82.18-85.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:33.26-33.27
+Info:  0.4  4.7  Source u_slave.u_tx.done_SB_LUT4_I1_O_SB_LUT4_I3_O_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_O_2_I3_SB_LUT4_O_LC.O
+Info:  0.6  5.3    Net u_slave.u_tx.done_SB_LUT4_I1_O_SB_LUT4_I3_O_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_O_2_I3[3] budget 9.877000 ns (15,14) -> (14,13)
+Info:                Sink u_slave.u_tx.done_SB_LUT4_I1_O_SB_LUT4_I3_O_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_O_2_LC.I3
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  0.3  5.6  Source u_slave.u_tx.done_SB_LUT4_I1_O_SB_LUT4_I3_O_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_O_2_LC.O
+Info:  0.6  6.2    Net u_slave.u_tx.done_SB_LUT4_I1_O_SB_LUT4_I3_O_SB_LUT4_O_I1_SB_LUT4_I2_O[0] budget 9.877000 ns (14,13) -> (15,14)
+Info:                Sink u_slave.u_tx.done_SB_LUT4_I1_O_SB_LUT4_I3_O_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_I0_LC.I0
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  0.4  6.7  Source u_slave.u_tx.done_SB_LUT4_I1_O_SB_LUT4_I3_O_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_I0_LC.O
+Info:  0.6  7.2    Net u_slave.checksum_err_SB_DFFER_Q_E_SB_LUT4_O_I3[0] budget 9.877000 ns (15,14) -> (14,15)
+Info:                Sink u_slave.u_tx.done_SB_LUT4_I1_O_SB_LUT4_I3_O_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_I1_LC.I1
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  0.4  7.6  Source u_slave.u_tx.done_SB_LUT4_I1_O_SB_LUT4_I3_O_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_I1_LC.O
+Info:  1.9  9.6    Net u_slave.u_tx.done_SB_LUT4_I1_O_SB_LUT4_I3_O_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_I1_O budget 9.877000 ns (14,15) -> (0,17)
+Info:                Sink $gbuf_u_slave.u_tx.done_SB_LUT4_I1_O_SB_LUT4_I3_O_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_I1_O_$glb_ce.USER_SIGNAL_TO_GLOBAL_BUFFER
+Info:  0.6 10.2  Source $gbuf_u_slave.u_tx.done_SB_LUT4_I1_O_SB_LUT4_I3_O_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_I1_O_$glb_ce.GLOBAL_BUFFER_OUTPUT
+Info:  0.6 10.8    Net u_slave.u_tx.done_SB_LUT4_I1_O_SB_LUT4_I3_O_SB_LUT4_O_I1_SB_LUT4_I2_O_SB_LUT4_I0_O_SB_LUT4_I1_O_$glb_ce budget 9.877000 ns (0,17) -> (18,32)
+Info:                Sink u_slave.subscribe_data_SB_DFFER_Q_DFFLC.CEN
+Info:  0.1 10.9  Setup u_slave.subscribe_data_SB_DFFER_Q_DFFLC.CEN
+Info: 4.3 ns logic, 6.6 ns routing
+
+Info: Critical path report for cross-domain path '<async>' -> 'posedge clk$SB_IO_IN_$glb_clk':
+Info: curr total
+Info:  0.0  0.0  Source publish_data[1]$sb_io.D_IN_0
+Info:  2.5  2.5    Net publish_data[1]$SB_IO_IN budget 0.000000 ns (33,16) -> (13,15)
+Info:                Sink u_slave.u_pidgen.p0_SB_LUT4_I2_O_SB_LUT4_O_4_LC.I1
+Info:                Defined in:
+Info:                  rtl/lin_slave_node_top.v:38.7-44.6
+Info:                  rtl/lin_checksum.v:7.24-7.28
+Info:                  rtl/lin_slave.v:76.18-79.6
+Info:  0.3  2.7  Source u_slave.u_pidgen.p0_SB_LUT4_I2_O_SB_LUT4_O_4_LC.COUT
+Info:  0.0  2.7    Net u_slave.u_pidgen.p0_SB_CARRY_I1_CO[2] budget 0.000000 ns (13,15) -> (13,15)
+Info:                Sink u_slave.u_pidgen.p0_SB_LUT4_I2_O_SB_LUT4_O_3_LC.CIN
+Info:                Defined in:
+Info:                  rtl/lin_slave_node_top.v:38.7-44.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_slave.v:76.18-79.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  2.9  Source u_slave.u_pidgen.p0_SB_LUT4_I2_O_SB_LUT4_O_3_LC.COUT
+Info:  0.0  2.9    Net u_slave.u_pidgen.p0_SB_CARRY_I1_CO[3] budget 0.000000 ns (13,15) -> (13,15)
+Info:                Sink u_slave.u_pidgen.p0_SB_LUT4_I2_O_SB_LUT4_O_2_LC.CIN
+Info:                Defined in:
+Info:                  rtl/lin_slave_node_top.v:38.7-44.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_slave.v:76.18-79.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  3.0  Source u_slave.u_pidgen.p0_SB_LUT4_I2_O_SB_LUT4_O_2_LC.COUT
+Info:  0.0  3.0    Net u_slave.u_pidgen.p0_SB_CARRY_I1_CO[4] budget 0.000000 ns (13,15) -> (13,15)
+Info:                Sink u_slave.u_pidgen.p0_SB_LUT4_I2_O_SB_LUT4_O_1_LC.CIN
+Info:                Defined in:
+Info:                  rtl/lin_slave_node_top.v:38.7-44.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_slave.v:76.18-79.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  3.1  Source u_slave.u_pidgen.p0_SB_LUT4_I2_O_SB_LUT4_O_1_LC.COUT
+Info:  0.0  3.1    Net u_slave.u_pidgen.p0_SB_CARRY_I1_CO[5] budget 0.000000 ns (13,15) -> (13,15)
+Info:                Sink u_slave.u_pidgen.p0_SB_LUT4_I2_O_SB_LUT4_O_LC.CIN
+Info:                Defined in:
+Info:                  rtl/lin_slave_node_top.v:38.7-44.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_slave.v:76.18-79.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  3.2  Source u_slave.u_pidgen.p0_SB_LUT4_I2_O_SB_LUT4_O_LC.COUT
+Info:  0.0  3.2    Net u_slave.u_pidgen.p0_SB_CARRY_I1_CO[6] budget 0.000000 ns (13,15) -> (13,15)
+Info:                Sink u_slave.u_pidgen.p0_SB_LUT4_I2_LC.CIN
+Info:                Defined in:
+Info:                  rtl/lin_slave_node_top.v:38.7-44.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_slave.v:76.18-79.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  3.4  Source u_slave.u_pidgen.p0_SB_LUT4_I2_LC.COUT
+Info:  0.0  3.4    Net u_slave.u_pidgen.p0_SB_CARRY_I1_CO[7] budget 0.000000 ns (13,15) -> (13,15)
+Info:                Sink u_slave.u_pidgen.p1_SB_LUT4_I2_LC.CIN
+Info:                Defined in:
+Info:                  rtl/lin_slave_node_top.v:38.7-44.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_slave.v:76.18-79.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  3.5  Source u_slave.u_pidgen.p1_SB_LUT4_I2_LC.COUT
+Info:  0.5  4.0    Net $nextpnr_ICESTORM_LC_4$I3 budget 0.560000 ns (13,15) -> (13,16)
+Info:                Sink $nextpnr_ICESTORM_LC_4.I3
+Info:  0.3  4.3  Source $nextpnr_ICESTORM_LC_4.O
+Info:  0.6  4.9    Net u_slave.u_pidgen.p0_SB_CARRY_I1_CO[8] budget 17.421000 ns (13,16) -> (14,16)
+Info:                Sink u_slave.u_pidgen.p0_SB_LUT4_I2_O_SB_LUT4_I2_6_LC.I0
+Info:                Defined in:
+Info:                  rtl/lin_slave_node_top.v:38.7-44.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_slave.v:76.18-79.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:33.26-33.27
+Info:  0.4  5.3  Source u_slave.u_pidgen.p0_SB_LUT4_I2_O_SB_LUT4_I2_6_LC.O
+Info:  0.6  5.9    Net u_slave.u_pidgen.p0_SB_LUT4_I2_O_SB_LUT4_I2_O[1] budget 8.710000 ns (14,16) -> (15,16)
+Info:                Sink u_slave.u_tx.done_SB_LUT4_I0_I1_SB_LUT4_O_I0_SB_LUT4_O_6_LC.I2
+Info:                Defined in:
+Info:                  rtl/lin_slave_node_top.v:38.7-44.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_slave.v:76.18-79.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:31.22-31.23
+Info:  0.2  6.1  Source u_slave.u_tx.done_SB_LUT4_I0_I1_SB_LUT4_O_I0_SB_LUT4_O_6_LC.COUT
+Info:  0.0  6.1    Net u_slave.u_pidgen.p0_SB_CARRY_I1_CO_SB_LUT4_I0_I3[2] budget 0.000000 ns (15,16) -> (15,16)
+Info:                Sink u_slave.u_tx.done_SB_LUT4_I0_I1_SB_LUT4_O_I0_SB_LUT4_O_5_LC.CIN
+Info:                Defined in:
+Info:                  rtl/lin_slave_node_top.v:38.7-44.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_slave.v:76.18-79.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  6.3  Source u_slave.u_tx.done_SB_LUT4_I0_I1_SB_LUT4_O_I0_SB_LUT4_O_5_LC.COUT
+Info:  0.0  6.3    Net u_slave.u_pidgen.p0_SB_CARRY_I1_CO_SB_LUT4_I0_I3[3] budget 0.000000 ns (15,16) -> (15,16)
+Info:                Sink u_slave.u_tx.done_SB_LUT4_I0_I1_SB_LUT4_O_I0_SB_LUT4_O_4_LC.CIN
+Info:                Defined in:
+Info:                  rtl/lin_slave_node_top.v:38.7-44.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_slave.v:76.18-79.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  6.4  Source u_slave.u_tx.done_SB_LUT4_I0_I1_SB_LUT4_O_I0_SB_LUT4_O_4_LC.COUT
+Info:  0.0  6.4    Net u_slave.u_pidgen.p0_SB_CARRY_I1_CO_SB_LUT4_I0_I3[4] budget 0.000000 ns (15,16) -> (15,16)
+Info:                Sink u_slave.u_tx.done_SB_LUT4_I0_I1_SB_LUT4_O_I0_SB_LUT4_O_3_LC.CIN
+Info:                Defined in:
+Info:                  rtl/lin_slave_node_top.v:38.7-44.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_slave.v:76.18-79.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  6.5  Source u_slave.u_tx.done_SB_LUT4_I0_I1_SB_LUT4_O_I0_SB_LUT4_O_3_LC.COUT
+Info:  0.0  6.5    Net u_slave.u_pidgen.p0_SB_CARRY_I1_CO_SB_LUT4_I0_I3[5] budget 0.000000 ns (15,16) -> (15,16)
+Info:                Sink u_slave.u_tx.done_SB_LUT4_I0_I1_SB_LUT4_O_I0_SB_LUT4_O_2_LC.CIN
+Info:                Defined in:
+Info:                  rtl/lin_slave_node_top.v:38.7-44.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_slave.v:76.18-79.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  6.6  Source u_slave.u_tx.done_SB_LUT4_I0_I1_SB_LUT4_O_I0_SB_LUT4_O_2_LC.COUT
+Info:  0.0  6.6    Net u_slave.u_pidgen.p0_SB_CARRY_I1_CO_SB_LUT4_I0_I3[6] budget 0.000000 ns (15,16) -> (15,16)
+Info:                Sink u_slave.u_tx.done_SB_LUT4_I0_I1_SB_LUT4_O_I0_SB_LUT4_O_1_LC.CIN
+Info:                Defined in:
+Info:                  rtl/lin_slave_node_top.v:38.7-44.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_slave.v:76.18-79.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  6.8  Source u_slave.u_tx.done_SB_LUT4_I0_I1_SB_LUT4_O_I0_SB_LUT4_O_1_LC.COUT
+Info:  0.0  6.8    Net u_slave.u_pidgen.p0_SB_CARRY_I1_CO_SB_LUT4_I0_I3[7] budget 0.000000 ns (15,16) -> (15,16)
+Info:                Sink u_slave.u_tx.done_SB_LUT4_I0_I1_SB_LUT4_O_I0_SB_LUT4_O_LC.CIN
+Info:                Defined in:
+Info:                  rtl/lin_slave_node_top.v:38.7-44.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_slave.v:76.18-79.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  6.9  Source u_slave.u_tx.done_SB_LUT4_I0_I1_SB_LUT4_O_I0_SB_LUT4_O_LC.COUT
+Info:  0.5  7.3    Net u_slave.u_pidgen.p0_SB_CARRY_I1_CO_SB_LUT4_I0_I3[8] budget 0.560000 ns (15,16) -> (15,17)
+Info:                Sink u_slave.u_pidgen.p0_SB_CARRY_I1_CO_SB_LUT4_I0_LC.I3
+Info:                Defined in:
+Info:                  rtl/lin_slave_node_top.v:38.7-44.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_slave.v:76.18-79.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3  7.7  Source u_slave.u_pidgen.p0_SB_CARRY_I1_CO_SB_LUT4_I0_LC.O
+Info:  0.6  8.2    Net u_slave.u_tx.done_SB_LUT4_I0_I1_SB_LUT4_O_I0[8] budget 26.129999 ns (15,17) -> (16,16)
+Info:                Sink u_slave.u_tx.done_SB_LUT4_I0_I1_SB_LUT4_O_LC.I0
+Info:                Defined in:
+Info:                  rtl/lin_slave_node_top.v:38.7-44.6
+Info:                  rtl/lin_checksum.v:22.26-22.38
+Info:                  rtl/lin_slave.v:76.18-79.6
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:33.26-33.27
+Info:  0.4  8.7  Source u_slave.u_tx.done_SB_LUT4_I0_I1_SB_LUT4_O_LC.O
+Info:  1.3 10.0    Net u_slave.u_tx.done_SB_LUT4_I0_I1[2] budget 13.065000 ns (16,16) -> (14,17)
+Info:                Sink u_slave.tx_byte_SB_DFFER_Q_6_D_SB_LUT4_O_I2_SB_LUT4_O_LC.I2
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  0.4 10.3  Source u_slave.tx_byte_SB_DFFER_Q_6_D_SB_LUT4_O_I2_SB_LUT4_O_LC.O
+Info:  0.6 10.9    Net u_slave.tx_byte_SB_DFFER_Q_6_D_SB_LUT4_O_I2[1] budget 13.065000 ns (14,17) -> (13,17)
+Info:                Sink u_slave.tx_byte_SB_DFFER_Q_6_D_SB_LUT4_O_LC.I2
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  0.4 11.3  Setup u_slave.tx_byte_SB_DFFER_Q_6_D_SB_LUT4_O_LC.I2
+Info: 4.3 ns logic, 7.0 ns routing
+
+Info: Critical path report for cross-domain path 'posedge clk$SB_IO_IN_$glb_clk' -> '<async>':
+Info: curr total
+Info:  0.5  0.5  Source u_slave.u_tx.tx_line_SB_DFFES_Q_D_SB_LUT4_O_LC.O
+Info:  1.6  2.1    Net u_slave.tx_line budget 41.238998 ns (11,20) -> (10,30)
+Info:                Sink tx_oe_SB_LUT4_O_LC.I3
+Info:                Defined in:
+Info:                  rtl/lin_slave_node_top.v:38.7-44.6
+Info:                  rtl/lin_uart_tx.v:15.24-15.31
+Info:                  rtl/lin_slave.v:60.48-64.6
+Info:  0.3  2.4  Source tx_oe_SB_LUT4_O_LC.O
+Info:  1.1  3.6    Net tx_oe budget 41.238998 ns (10,30) -> (10,33)
+Info:                Sink lin_io$sb_io.OUTPUT_ENABLE
+Info:                Defined in:
+Info:                  rtl/lin_slave_node_top.v:38.7-44.6
+Info:                  rtl/lin_slave.v:22.25-22.30
+Info: 0.9 ns logic, 2.7 ns routing
+
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 91.63 MHz (PASS at 12.00 MHz)
+
+Info: Max delay <async>                       -> posedge clk$SB_IO_IN_$glb_clk: 11.33 ns
+Info: Max delay posedge clk$SB_IO_IN_$glb_clk -> <async>                      : 3.56 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 5 endpoint(s)
+Info:          + represents [1,5) endpoint(s)
+Info: [ 72006,  72516) |***********+
+Info: [ 72516,  73026) |*+
+Info: [ 73026,  73536) |+
+Info: [ 73536,  74046) |*+
+Info: [ 74046,  74556) | 
+Info: [ 74556,  75066) |+
+Info: [ 75066,  75576) | 
+Info: [ 75576,  76086) |*+
+Info: [ 76086,  76596) |***+
+Info: [ 76596,  77106) |*****************+
+Info: [ 77106,  77616) |********+
+Info: [ 77616,  78126) |*****+
+Info: [ 78126,  78636) |**+
+Info: [ 78636,  79146) |********+
+Info: [ 79146,  79656) |*+
+Info: [ 79656,  80166) |*****+
+Info: [ 80166,  80676) |******+
+Info: [ 80676,  81186) |************************************************************ 
+Info: [ 81186,  81696) |*************+
+Info: [ 81696,  82206) |******************************+
+1 warning, 0 errors
+
+Info: Program finished normally.

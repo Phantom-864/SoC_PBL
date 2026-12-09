@@ -1,0 +1,10 @@
+=== LIN Checksum Unit Test ===
+Tool: Icarus Verilog 12.0 (stable)
+Run date: 2026-12-09 15:53:09 UTC
+
+PASS classic_zero: checksum=ff
+PASS classic_0xff: checksum=00
+PASS classic_carry: checksum=00
+PASS enhanced_simple: checksum=7e
+TB_CHECKSUM: ALL TESTS PASSED (200 random + 4 directed vectors)
+tb/tb_checksum.v:88: $finish called at 204000 (1ps)
